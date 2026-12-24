@@ -25,11 +25,17 @@ Before drafting a layout, consult [approved-recipes.md](./references/approved-re
    - Verify product accuracy (exact shoe, vehicle, or bike model) before building around it.
    - Make the **product pose prove the claim visually** (for example, a trail boot standing on a steep sloped rock communicates *grip* before a word is read).
 
-3. **Reference-first intake (20 to 50 images), then 3 unique directions**
-   - Before designing hero concepts, ingest **20 to 50 real poster/graphic images** the user actually likes (moodboard, uploads, saved references) alongside targeted research on acclaimed works (e.g., classic and contemporary theatrical one-sheets for film posters, experimental studio archives for club flyers).
-   - Extract *structural mechanics* (scale contrast, negative space, material physics, custom letterform treatment, how type locks around the subject). Never copy a single image verbatim and never generate blind before studying references.
-   - Never recycle the same visual gimmick across sibling designs (only one piece gets an eye-glitch, etc.).
-   - Present **3 truly distinct concepts** (different mood, palette, surface, and structure) in a labeled 3-up board before locking one into the final file.
+3. **Mandatory Step 1 Gate: Deep Research + Design System (Before Any Generation)**
+   Never jump straight to `image-generator` or layout code when a user drops an image. Complete both phases first:
+   - **Phase A — Product Audit & Reference Research (20 to 50 works):** Audit the product's non-negotiable visual cues (packaging, trim, decals, materiality, core claim). Ingest **20 to 50 real poster/graphic images** the user actually likes alongside targeted `search_web` research on acclaimed category/editorial works (e.g., classic and contemporary theatrical one-sheets, experimental studio archives, tactile FMCG/automotive campaigns). Extract *structural mechanics* (scale contrast, negative space, material physics, custom letterform treatment, how type locks around the subject). Never copy a single image verbatim and never generate blind before studying references.
+   - **Phase B — Explicit Design System & Concept Lock:** Before generating a single image or HTML file, write out a concrete **Design System** for each of the **3 truly distinct concepts**:
+     - **Core Thesis:** What the poster is actually *about* in one sharp sentence (how the visual proves the claim).
+     - **Surface & Lighting World:** Ground material, light direction, and atmosphere (never repeated across sibling posters).
+     - **Palette Roles:** Ground, ink, and restrained accent hex values.
+     - **Typographic System & Negative Space:** Display/secondary pairing, bespoke physical/material integration rule, and the exact unobstructed negative-space zone reserved for type.
+     - **Three-Layer Plan:** What belongs in Image, Design Elements, and Typography.
+   - Never recycle the same visual gimmick or header motif across sibling designs (only one piece gets an eye-glitch, etc.).
+   - Present the **3 distinct concepts** (or a labeled 3-up board once approved) with genuinely different moods, palettes, surfaces, and structures.
 
 4. **Strict Anti-Slop Bans**
    Never add any of these unless explicitly requested:
