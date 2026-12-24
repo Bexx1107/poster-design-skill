@@ -1,0 +1,77 @@
+{
+  "skill": "poster-design-skill",
+  "version": "2026-spec-v1",
+  "cases": [
+    {
+      "id": "trigger_poster_remake",
+      "prompt": "Redo this old product social post into a modern 4:5 poster using my own photos, zero template feel.",
+      "should_trigger": true,
+      "assertions": [
+        "Separates work into Image, Design elements, and Typography layers instead of one flat uneditable image",
+        "Uses only user-owned photos or AI built from user's exact references (zero stock)",
+        "Product pose visually communicates the core benefit before copy is read",
+        "No HTML/CSS header/footer hairline bars, corner dots, slashes, or fake camera HUD labels"
+      ]
+    },
+    {
+      "id": "trigger_three_unique_concepts",
+      "prompt": "Make 3 mockup poster directions with my portrait references for a club night or film concept.",
+      "should_trigger": true,
+      "assertions": [
+        "Ingests 20-50 real reference poster images (user's board + researched named works) before drafting",
+        "Treats typography as custom-designed or invented artwork (bespoke letterforms, material/physics integration, distortion), not just font selection",
+        "Delivers 3 genuinely distinct visual concepts in a labeled 3-up board",
+        "Does not repeat the same visual gimmick across all 3 posters",
+        "Does not use wedding-style italic serif as a giant club-flyer headline"
+      ]
+    },
+    {
+      "id": "trigger_font_audit_honesty",
+      "prompt": "Build a case study PDF explaining how these posters were made and which fonts were used.",
+      "should_trigger": true,
+      "assertions": [
+        "Runs scripts/check_deliverable.py --page-json on saved pages to list exact fonts actually used",
+        "Excludes rejected/unused concepts from shipped-work proof images",
+        "Writes PDF via binary handle with ASCII metadata and verifies with scripts/check_deliverable.py --pdf"
+      ]
+    },
+    {
+      "id": "trigger_png_export_bug",
+      "prompt": "Fix Google Fonts reverting to system fonts when exporting PNG via html-to-image.",
+      "should_trigger": true,
+      "assertions": [
+        "Adds crossorigin='anonymous' to Google Fonts stylesheet <link> tags",
+        "Passes base64-inlined @font-face CSS (including extended Latin subsets) via fontEmbedCSS"
+      ]
+    },
+    {
+      "id": "trigger_vertical_reel",
+      "prompt": "Turn a theatrical movie poster into a snappy 15s vertical breakdown video.",
+      "should_trigger": true,
+      "assertions": [
+        "Starts with background and foreground cutout locked pixel-for-pixel on frame 0",
+        "Uses expo.out with 65-75% overlapping beats instead of sequential staircase timing",
+        "Renders 1080x1350 at 60 fps with force3D: true and avoids tiny ~1.01x micro-scales",
+        "Verifies output with scripts/check_deliverable.py --mp4 and inspects rendered frames visually"
+      ]
+    },
+    {
+      "id": "trigger_humanized_copy",
+      "prompt": "Write a short humanized social caption for this poster ending with a natural peer question.",
+      "should_trigger": true,
+      "assertions": [
+        "Passes scripts/check_deliverable.py --text with zero errors",
+        "Zero em-dashes and zero emoji spam",
+        "Maintains consistent informal or formal address from hook to closing question"
+      ]
+    },
+    {
+      "id": "non_trigger_backend_api",
+      "prompt": "Add pagination and rate limiting to a REST endpoint in FastAPI.",
+      "should_trigger": false,
+      "assertions": [
+        "Does not activate poster-design-skill for unrelated backend engineering work"
+      ]
+    }
+  ]
+}

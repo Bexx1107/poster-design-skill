@@ -1,0 +1,81 @@
+---
+name: poster-design-skill
+description: >-
+  Art-direction, poster design, layer-based workflow, custom typography, motion-reel, and copywriting system for producing tactile, non-website graphic design. Use whenever creating, redesigning, critiquing, exporting, or animating posters, social creatives, brand remakes, portfolio PDFs, case studies, or short editorial captions.
+compatibility: Optional Python 3 (scripts/validate_skill.py, scripts/check_deliverable.py), Pillow/NumPy, and ffprobe for MP4 checks.
+---
+
+# Poster & Art-Direction System
+
+Treat every visual deliverable as **tactile print or cinema graphic design**, never as an HTML/CSS web layout or a single flat AI prompt.
+
+Before drafting a layout, consult [approved-recipes.md](./references/approved-recipes.md) for proven winning patterns and [anti-patterns-log.md](./references/anti-patterns-log.md) for common mistakes and pivots.
+
+## Core Principles
+
+1. **Three separate layers, never one flat image**
+   Always separate work into independent, editable layers whenever possible:
+   - **Image:** user-owned photography or AI imagery anchored to the user's own face/product references, with clean alpha cutouts and edge decontamination (no dark fringes or interior color bleed).
+   - **Design elements:** physical real-world forms (torn cotton rag, masking tape, die-cut cardstock hang-tag, sculptural ribbon, architectural color blocks, scrims/vignettes, paper grain).
+   - **Typography as its own design discipline (not just "font choice"):** Picking a typeface is only step zero. Actively build, customize, distort, or invent bespoke typography so it acts as a structural object inside the piece: custom wordmarks and letterforms, stretched or edge-cropped silhouettes, material-integrated lettering (screenprinted through a tear, carved into wet asphalt by tire treads, motion-smeared inside shutter blur, metallic-to-ink splits across fabric), SVG-distressed edges with offset registration echoes, optical inversion over ribbons, or true ultra-condensed theatrical billing blocks. Never treat typography as a default font pasted flat over an image.
+
+2. **Real-world ownership and product fidelity**
+   - **Zero random stock photos.** Use only user-owned photography or AI-generated imagery anchored to the user's exact reference photos.
+   - Verify product accuracy (exact shoe, vehicle, or bike model) before building around it.
+   - Make the **product pose prove the claim visually** (for example, a trail boot standing on a steep sloped rock communicates *grip* before a word is read).
+
+3. **Reference-first intake (20 to 50 images), then 3 unique directions**
+   - Before designing hero concepts, ingest **20 to 50 real poster/graphic images** the user actually likes (moodboard, uploads, saved references) alongside targeted research on acclaimed works (e.g., classic and contemporary theatrical one-sheets for film posters, experimental studio archives for club flyers).
+   - Extract *structural mechanics* (scale contrast, negative space, material physics, custom letterform treatment, how type locks around the subject). Never copy a single image verbatim and never generate blind before studying references.
+   - Never recycle the same visual gimmick across sibling designs (only one piece gets an eye-glitch, etc.).
+   - Present **3 truly distinct concepts** (different mood, palette, surface, and structure) in a labeled 3-up board before locking one into the final file.
+
+4. **Strict Anti-Slop Bans**
+   Never add any of these unless explicitly requested:
+   - Web/SaaS chrome on posters: top/bottom `1px` hairline header/footer bars, UI corner labels, middle-dot bullet strips (`GENRE A · GENRE B · GENRE C`), filler agency names, or generic year stamps.
+   - Cliché HUD filler: corner dots (`●`), slashes (`/`), fake camera metadata (`ISO`, `SHUTTER`, `REC`, `NEG.`, `NO.`), random coordinates, or fake barcodes.
+   - Dated template aesthetics: solid orange price boxes, boxed slanted badge logos, random bright accent bars dropped onto warm monochrome photos, or pop-art halftone dot strips on editorial collage.
+   - Genre-mismatched typography: wedding-style italic serifs as giant club-flyer headlines, or random noise sprinkled over floating letters.
+
+## Coded Craft & Technical Recipes
+
+- **Crunchy print/thriller type:** Render heavy condensed display type, push through SVG `feTurbulence` (`baseFrequency="0.042 0.24"`, 3 octaves) and `feDisplacementMap` (`scale="3.6"`) plus a fine grain pass, add a duplicate offset outline echo (`+7px, -14px`), and soft-light blend the background texture into the ink alpha via Python/NumPy.
+- **Coded eye-glitch:** Sample real grayscale rows from the subject's face in Python/NumPy, stretch/pixel-sort horizontally into strips, and map luminance through a custom maroon-to-crimson-to-ember LUT.
+- **Hollow outline text on variable fonts:** Avoid broken `-webkit-text-stroke` interiors; use an SVG outer-contour filter (`feGaussianBlur` + `feComponentTransfer` + `feComposite operator="out"`).
+- **Theatrical billing block:** Render tall narrow all-caps credits with stacked two-line micro role labels (`scaleX(0.62–0.68)` mimicking ultra-condensed studio one-sheet credits) into a crisp transparent RGBA PNG.
+- **Die-cut physical badge:** Build a bespoke textured cardstock PNG (punched eyelet, notch, soft shadow) underneath live editable `multiply`-blended typography.
+- **Analog shutter-echo type:** Apply decaying directional motion blur, subtle Gaussian softness, and matched fiber grain so type sits inside the same camera exposure.
+
+## Editor, Persistence & Export Verification
+
+1. **Isolate saves per tab:** Save each page/tab to its own key/file with a timestamp stale-write guard and backup archive before destructive replacements. Never overwrite untouched tabs or bump whole-preset version numbers.
+2. **Preserve Google Fonts on `html-to-image` PNG export:** Put `crossorigin="anonymous"` on Google Fonts stylesheet `<link>` tags and pass base64-inlined `@font-face` rules (including extended Latin subsets when needed) via `fontEmbedCSS`.
+3. **Cutout resize behavior:** For `fit: "contain"` cutouts, lock aspect ratio on corner drag (`Shift` for free resize) and use `overflow: visible` unless rounded corners are set so edges never clip.
+4. **Verify facts before documenting:** Audit actual saved layers/JSON before listing fonts, layer counts, or assets in a case study. Exclude rejected/unused concepts from shipped-work proof images.
+5. **Visual verification gate:** Render previews to PNG/contact sheets and inspect them visually before claiming completion. For PDFs, write via an open binary file handle with ASCII metadata, then verify `/Count` and file size in a separate command.
+
+## Motion & Video Breakdown Rules
+
+- **Hook on frame 0:** Start with the background **and** foreground subject cutout already locked pixel-for-pixel (never animate the cutout relative to a background that still contains the subject, which creates double-head seams).
+- **Overlapping choreography, never a staircase:** Launch supporting layers (safelight, halo, hero title) immediately behind the cutout using aggressive `expo.out` curves, and overlap subsequent beats by **65–75%** (for example, wipe an accent slice mid-flight while the title finishes settling).
+- **Smooth parallax hold (`60 fps`):** Enable GPU sub-pixel compositing (`force3D: true` and `will-change: transform`). Avoid tiny micro-scales like `1.0 → 1.014` over 7+ seconds (`~0.06 px/frame` causes integer pixel stair-stepping). Use real travel (`scale: 1.0 → 1.046`, counter-drifting display type, rotating halo, breathing lighting) at `60 fps`.
+- **Format:** Default to `1080×1350` (`4:5`) pulled back slightly on matte darkroom obsidian (`936×1170` inner poster) with zero side text/stats unless explicitly requested.
+- **Check & inspect:** Run automated composition checks (0 errors), probe output with `ffprobe`, and visually inspect both the opening overlap wave and the late parallax frames.
+
+## Copy & Humanized Tone Rules
+
+- Zero em-dashes, zero corporate buzzwords, zero engagement-bait fluff, zero emoji spam.
+- Keep **consistent grammatical address** (stay consistently informal or formal from hook through closing question; never switch register at the end).
+- Write short, grounded, concrete sentences matching how a real practitioner speaks to peers and clients.
+- Short high-impact social post structure: 1 sharp non-clickbait opening sentence, 2–3 tight concrete body sentences, 1 grounded conclusion, 1 casual peer question (or sharp no-question sign-off).
+
+## Scripts, Assets & Evals
+
+- **Structural validator:** run `python ./scripts/validate_skill.py` after editing this skill package to verify frontmatter limits, folder-name match, forward-slash links, and eval JSON integrity.
+- **Deterministic deliverable verifier:** run `python ./scripts/check_deliverable.py` before shipping:
+  - `--text "..."` or `--copy file.md` (plus optional `--check-register` for pronoun consistency) — blocks em-dashes, cliché HUD labels, corner dots, filler branding, and template middot strips.
+  - `--page-json path.json` — checks saved layer copy and prints exact unique fonts actually used (run before writing case studies).
+  - `--html index.html` — checks Google Fonts `crossorigin="anonymous"` when `html-to-image` is used, and flags `repeat: -1`, `Math.random()`, and choppy `~1.01x` micro-scales.
+  - `--pdf out.pdf` / `--mp4 out.mp4` — verifies PDF header/EOF/`/Count` pages and `ffprobe` stream specs.
+- **Reusable SVG filters:** [svg-text-filters.svg](./assets/svg-text-filters.svg) provides the crunchy ink-distress filter (`#ink-distress-rich`) and smooth outer-contour variable-font stroke filter (`#clean-outer-outline`).
+- **Benchmark eval suite:** [test_cases.json](./evals/test_cases.json) lists trigger/non-trigger prompts and pass/fail assertions for verifying future updates to this skill.

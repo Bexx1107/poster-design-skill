@@ -1,0 +1,21 @@
+# Anti-Patterns & Design Pivot Log
+
+Common failure modes and the exact pivots that reliably solve them.
+
+| Rejected Pattern | Symptom / Critique | Root Cause & Winning Pivot |
+| :--- | :--- | :--- |
+| HTML/CSS header/footer hairline bars, filler agency labels, generic year stamps, middle-dot strips | Looks like a website or landing page instead of a poster | Drop page chrome entirely; use physical print, editorial, or theatrical poster grammar only. |
+| Bright UI orange accent bars & solid orange price boxes | Feels like a generic template or basic drag-and-drop card | Strip unmotivated UI accent colors; replace flat price boxes with tactile physical objects (e.g., die-cut cotton hang-tag with `multiply` ink). |
+| Boxed slanted arrow badge logos | Reads dated / generic | Replace with an unboxed minimal architectural wordmark. |
+| Repeating eye-glitch, corner dots `●`, slashes `/`, fake `ISO/SHUTTER/REC` HUD | Feels clichéd and templated across a series | Ban corner dots, slashes, and fake camera HUD globally; reserve any signature effect for a single hero piece so every poster stays unique. |
+| Stock photos or inaccurate product models | Breaks authenticity and brand trust | Use only user-owned photography or AI renders anchored directly to the user's real face/product references. |
+| Cobalt halftone dot strips on fine-art collage | Drifts toward loud pop-art instead of tactile editorial | Use matte archival paper tones (e.g., oxblood cotton rag) with ink clipped inside the tear. |
+| Random noise sprinkled on floating letters / flat default fonts | Feels unconsidered ("font slapped on photo") | Treat typography as its own design discipline: carve it into the medium, screenprint it through paper, distort/echo it with SVG filters, or art-direct custom silhouettes. |
+| Giant italic serif as a club-flyer headline | Reads like a wedding invite or perfume ad | Reserve italic serif for quiet film taglines; use bold grotesque, stretched display, or custom lettering for club/electronic flyers. |
+| One flat baked uneditable export | Prevents fine manual nudging and iteration | Separate every piece into **Image**, **Design elements**, and **Typography** layers with isolated per-tab persistence and backups. |
+| Overwriting all tabs on single-tab save | Undoes manual edits on untouched pages | Save only the active tab on `Ctrl+S`, enforce stale-write timestamp checks, and archive backups before replacements. |
+| Missing `crossorigin="anonymous"` on Google Fonts | Exported PNG silently reverts to system fonts | Add `crossorigin="anonymous"` on stylesheet links and inline base64 `@font-face` rules (including extended Latin subsets) via `fontEmbedCSS`. |
+| Unused concepts or guessed fonts in a case study | Damages credibility | Audit actual saved layer JSON programmatically before documenting; show only shipped work as proof. |
+| Sequential staircase video / empty opening frame | Viewers scroll past before the subject appears | Lock background + subject cutout on frame 0; launch hero layers behind the subject immediately with `expo.out` and 65–75% overlapping beats. |
+| Micro-scale drift (`~1.01x` over 7s) & mismatched head parallax | Choppy 1px stair-stepping and double-head ghost seam | Keep background/shadow/cutout locked as one plane; enable `force3D: true` at `60 fps` with substantial multi-plane travel (`>= 1.04x`). |
+| Em-dashes, translated corporate clichés, mixed `ti`/`vi` register | Reads obviously AI-written | Strip em-dashes and boilerplate phrases; keep one consistent voice and short grounded sentences throughout. |
