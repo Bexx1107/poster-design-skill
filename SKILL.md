@@ -21,6 +21,7 @@ Before drafting a layout, consult [approved-recipes.md](./references/approved-re
 
 2. **Real-world ownership and product fidelity**
    - **Zero random stock photos.** Use only user-owned photography or AI-generated imagery anchored to the user's exact reference photos.
+   - **Never crop flat cutouts from multi-view or orthographic spec sheets.** When a user provides a multi-view reference sheet or static studio photo that lacks scene lighting, perspective, or motion, use `image-generator` anchored directly to that reference to generate bespoke, high-resolution, dynamically lit photography (preserving exact wheels, plates, decals, and trim). Only use direct cutouts when the user's photo is already a high-resolution hero shot matching the intended perspective and lighting.
    - Verify product accuracy (exact shoe, vehicle, or bike model) before building around it.
    - Make the **product pose prove the claim visually** (for example, a trail boot standing on a steep sloped rock communicates *grip* before a word is read).
 
@@ -35,6 +36,7 @@ Before drafting a layout, consult [approved-recipes.md](./references/approved-re
    - Web/SaaS chrome on posters: top/bottom `1px` hairline header/footer bars, UI corner labels, middle-dot bullet strips (`GENRE A · GENRE B · GENRE C`), filler agency names, or generic year stamps.
    - Cliché HUD filler: corner dots (`●`), slashes (`/`), fake camera metadata (`ISO`, `SHUTTER`, `REC`, `NEG.`, `NO.`), random coordinates, or fake barcodes.
    - Dated template aesthetics: solid orange price boxes, boxed slanted badge logos, random bright accent bars dropped onto warm monochrome photos, or pop-art halftone dot strips on editorial collage.
+   - Vibe-coded sibling chrome: repeating a `BRAND •` colored-dot header or identical corner metadata layout across all concepts in a series.
    - Genre-mismatched typography: wedding-style italic serifs as giant club-flyer headlines, or random noise sprinkled over floating letters.
 
 ## Coded Craft & Technical Recipes
@@ -52,7 +54,7 @@ Before drafting a layout, consult [approved-recipes.md](./references/approved-re
 2. **Preserve Google Fonts on `html-to-image` PNG export:** Put `crossorigin="anonymous"` on Google Fonts stylesheet `<link>` tags and pass base64-inlined `@font-face` rules (including extended Latin subsets when needed) via `fontEmbedCSS`.
 3. **Cutout resize behavior:** For `fit: "contain"` cutouts, lock aspect ratio on corner drag (`Shift` for free resize) and use `overflow: visible` unless rounded corners are set so edges never clip.
 4. **Verify facts before documenting:** Audit actual saved layers/JSON before listing fonts, layer counts, or assets in a case study. Exclude rejected/unused concepts from shipped-work proof images.
-5. **Visual verification gate:** Render previews to PNG/contact sheets and inspect them visually before claiming completion. For PDFs, write via an open binary file handle with ASCII metadata, then verify `/Count` and file size in a separate command.
+5. **Visual verification gate:** Render previews to PNG and inspect **every individual full-resolution (`1080×1350`) poster** (never only a downscaled 3-up contact sheet) before claiming completion. Verify that no headline or display word is occluded, clipped, or unreadable behind foreground subjects, and that cutouts/lighting integrate cleanly. For PDFs, write via an open binary file handle with ASCII metadata, then verify `/Count` and file size in a separate command.
 
 ## Motion & Video Breakdown Rules
 
