@@ -68,6 +68,7 @@ Before drafting a layout, consult [approved-recipes.md](./references/approved-re
    - **Zero light-beam / shape / object collision with text:** No diagonal beam, graphic ring, or background highlight passes behind or through any letterform, reducing contrast or legibility.
    - **Zero margin clipping or occluded type:** No headline or display word is cut off at the canvas edge or hidden behind foreground subjects.
    - **Zero dead space & zero website-hero layout:** No unanchored empty bands and no `kicker -> H1 -> 2-line subtitle` + corner-metadata web layout.
+   - **Novel scenes & realistic prop scale:** Generated scenes must not mirror the input photo's exact background/pose verbatim, and handheld products (cans, bottles, devices) must match real-world human hand/face scale.
    - **Real brand DNA & unmangled fine print:** Client logo/exact palette are integrated, product usage is physically accurate, and every micro-label and diacritic (`č, ć, š, ž`) is crisp.
    For PDFs, write via an open binary file handle with ASCII metadata, then verify `/Count` and file size in a separate command.
 
