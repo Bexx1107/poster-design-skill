@@ -13,10 +13,10 @@ Before drafting a layout, consult [approved-recipes.md](./references/approved-re
 
 ## Core Principles
 
-1. **Three separate layers, never one flat image**
-   Always separate work into independent, editable layers whenever possible:
+1. **Three separate layers in a real Layer-Studio structure, never one flat image or blind HTML**
+   Always author posters as **explicit, structured, editable layers** (a `layers.json` scene graph or lightweight interactive Layer Studio app with per-layer `id`, `role`, `x`, `y`, `width`, `height`, `rotation`, `zIndex`, `opacity`, `blendMode`, `filters`, and `content`) rather than a one-off flat HTML file or single AI prompt:
    - **Image:** user-owned photography or AI imagery anchored to the user's own face/product references, with clean alpha cutouts and edge decontamination (no dark fringes or interior color bleed).
-   - **Design elements:** physical real-world forms (torn cotton rag, masking tape, die-cut cardstock hang-tag, sculptural ribbon, architectural color blocks, scrims/vignettes, paper grain).
+   - **Design elements:** physical real-world forms (torn cotton rag, masking tape, die-cut cardstock hang-tag, sculptural ribbon, architectural color blocks, scrims/vignettes, paper grain, textures, and gradients).
    - **Typography as its own design discipline (not just "font choice"):** Picking a typeface is only step zero. Actively build, customize, distort, or invent bespoke typography so it acts as a structural object inside the piece: custom wordmarks and letterforms, stretched or edge-cropped silhouettes, material-integrated lettering (screenprinted through a tear, carved into wet asphalt by tire treads, motion-smeared inside shutter blur, metallic-to-ink splits across fabric), SVG-distressed edges with offset registration echoes, optical inversion over ribbons, or true ultra-condensed theatrical billing blocks. Never treat typography as a default font pasted flat over an image.
 
 2. **Real-world ownership and product fidelity**
