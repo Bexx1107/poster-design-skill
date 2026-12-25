@@ -64,7 +64,12 @@ Before drafting a layout, consult [approved-recipes.md](./references/approved-re
 2. **Preserve Google Fonts on `html-to-image` PNG export:** Put `crossorigin="anonymous"` on Google Fonts stylesheet `<link>` tags and pass base64-inlined `@font-face` rules (including extended Latin subsets when needed) via `fontEmbedCSS`.
 3. **Cutout resize behavior:** For `fit: "contain"` cutouts, lock aspect ratio on corner drag (`Shift` for free resize) and use `overflow: visible` unless rounded corners are set so edges never clip.
 4. **Verify facts before documenting:** Audit actual saved layers/JSON before listing fonts, layer counts, or assets in a case study. Exclude rejected/unused concepts from shipped-work proof images.
-5. **Visual verification gate:** Render previews to PNG and inspect **every individual full-resolution (`1080×1350`) poster** (never only a downscaled 3-up contact sheet) before claiming completion. Verify that: (a) **it looks like a real print/cinema/street poster, NOT a website hero section** (`kicker -> H1 -> subtitle` + corner footer), (b) **real client brand assets (logo, exact colors) are integrated**, (c) no headline or display word is occluded, clipped, or unreadable, (d) **every word, micro-label, and diacritic (`č, ć, š, ž`) on the product packaging is crisp and unmangled**, (e) product usage is physically accurate, and (f) cutouts/lighting integrate cleanly. For PDFs, write via an open binary file handle with ASCII metadata, then verify `/Count` and file size in a separate command.
+5. **Visual verification gate (Script + Mandatory Model Vision Inspection):** Run `check_deliverable.py` **and** inspect **every individual full-resolution (`1080×1350`) rendered PNG** with model vision (never only a downscaled 3-up contact sheet) before claiming completion. On every single poster, explicitly check and reject/fix if any of these fail:
+   - **Zero light-beam / shape / object collision with text:** No diagonal beam, graphic ring, or background highlight passes behind or through any letterform, reducing contrast or legibility.
+   - **Zero margin clipping or occluded type:** No headline or display word is cut off at the canvas edge or hidden behind foreground subjects.
+   - **Zero dead space & zero website-hero layout:** No unanchored empty bands and no `kicker -> H1 -> 2-line subtitle` + corner-metadata web layout.
+   - **Real brand DNA & unmangled fine print:** Client logo/exact palette are integrated, product usage is physically accurate, and every micro-label and diacritic (`č, ć, š, ž`) is crisp.
+   For PDFs, write via an open binary file handle with ASCII metadata, then verify `/Count` and file size in a separate command.
 
 ## Motion & Video Breakdown Rules
 
